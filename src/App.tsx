@@ -8,25 +8,23 @@ import { UserDirectory } from "./components/UserDirectory";
 function App() {
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setLoading] = useState(false);
-  const [isApiFailed, setApiFailed] = useState(false);
+  const [isApiFailed, setApiFailed] = useState("");
 
   useEffect(() => {
     setLoading(true);
-    setTimeout(() => {
-      getUser()
-        .then(setUsers)
-        .catch((error) => {
-          setApiFailed(true);
-        })
-        .finally(() => setLoading(false));
-    }, 1000);
+    getUser()
+      .then(setUsers)
+      .catch((error: Error) => {
+        setApiFailed(error.message);
+      });
+    setLoading(false);
   }, []);
 
   return (
     <>
       <Loader isLoading={isLoading} message="Loading..." />
 
-      {isApiFailed ? (
+      {isApiFailed !== "" ? (
         <p>There is an error while fechting data. kindly refresh the page..!</p>
       ) : (
         <>
