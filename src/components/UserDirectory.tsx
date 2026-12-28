@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SearchBox } from "./SearchBox";
 import type { User } from "../types";
 import { UserCard } from "./UserCard";
@@ -8,19 +8,13 @@ interface UserDirectoryProps {
 }
 const UserDirectory = ({ usersData }: UserDirectoryProps) => {
   const [filterData, setFilterData] = useState("");
-  const [users, setUsers] = useState<User[]>([]);
-
-  useEffect(() => {
-    console.log("Run first time ", usersData);
-    setUsers(usersData);
-  });
 
   const filterUsername = (username: string) => {
     setFilterData(username);
   };
 
   const filterUsers = () => {
-    return users.filter(
+    return usersData.filter(
       (user) =>
         filterData == "" ||
         user.name.toLowerCase().startsWith(filterData.toLowerCase()),
