@@ -7,11 +7,10 @@ import { UserDirectory } from "./components/UserDirectory";
 
 function App() {
   const [users, setUsers] = useState<User[]>([]);
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const [isApiFailed, setApiFailed] = useState("");
 
   useEffect(() => {
-    setLoading(true);
     getUser()
       .then(setUsers)
       .catch((error: Error) => {
