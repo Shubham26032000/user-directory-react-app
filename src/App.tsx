@@ -16,8 +16,8 @@ function App() {
       .then(setUsers)
       .catch((error: Error) => {
         setApiFailed(error.message);
-      });
-    setLoading(false);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   return (
